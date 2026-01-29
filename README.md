@@ -3,6 +3,8 @@
 [![GitHub](https://img.shields.io/github/license/jalvarezsamayoa/tool-pdf-text-extractor)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org/downloads/)
 [![uv](https://img.shields.io/badge/dependency_manager-uv-blue)](https://github.com/astral-sh/uv)
+[![Build and Test](https://github.com/jalvarezsamayoa/tool-pdf-text-extractor/actions/workflows/ci.yml/badge.svg)](https://github.com/jalvarezsamayoa/tool-pdf-text-extractor/actions/workflows/ci.yml)
+[![Manual Release](https://github.com/jalvarezsamayoa/tool-pdf-text-extractor/actions/workflows/release.yml/badge.svg)](https://github.com/jalvarezsamayoa/tool-pdf-text-extractor/actions/workflows/release.yml)
 
 A production-quality command-line tool for extracting text and metadata from PDF files using pdfplumber.
 
@@ -36,7 +38,7 @@ A production-quality command-line tool for extracting text and metadata from PDF
 
 ```bash
 # Install the tool using uv
-uv tool install https://github.com/jalvarezsamayoa/tool-pdf-text-extractor
+uv tool install https://github.com/jalvarezsamayoa/tool-pdf-text-extractor.git
 
 # Or install directly from the repository
 uv tool install git+https://github.com/jalvarezsamayoa/tool-pdf-text-extractor.git
@@ -129,7 +131,7 @@ uv pip install -e .
 
 ## Project Structure
 
-```
+```text
 tool-pdf-text-extractor/
 ├── pdf2text/                      # Package source
 │   ├── __init__.py
@@ -156,13 +158,13 @@ git clone https://github.com/jalvarezsamayoa/tool-pdf-text-extractor.git
 cd tool-pdf-text-extractor
 ```
 
-2. Install using uv:
+1. Install using uv:
 
 ```bash
 uv pip install -e .
 ```
 
-3. Run tests (if available):
+1. Run tests (if available):
 
 ```bash
 # Run unit tests if they exist
@@ -196,7 +198,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Author
 
-[Juan Alvarez Samayoa](https://github.com/jalvarezsamayoa)
+[Javier Alvarez Samayoa](https://github.com/jalvarezsamayoa)
 
 ## Acknowledgements
 

@@ -12,7 +12,7 @@ setup:
 	# Check if uv is available for faster, modern dependency management
 	@if command -v uv >/dev/null 2>&1; then \
 		echo "uv found, syncing project dependencies..."; \
-		uv sync || echo "Failed to sync project dependencies"; \
+		uv sync --all-extras || echo "Failed to sync project dependencies"; \
 	else \
 		echo "uv not found, falling back to pip..."; \
 		if command -v python3 >/dev/null 2>&1; then \
