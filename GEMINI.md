@@ -83,7 +83,7 @@ python main.py document.pdf
 ## Agent Guidelines
 
 - **Permissions:**
-  - The agent must **always** request explicit permission from the user before making any commits or merging branches.
+  - The agent must **always** explicitly ask the user if they want to proceed before executing any `git commit` or merge operations.
   - The agent must **never** push to a remote repository without specific authorization from the user.
 - **Temporary Files:**
   - The agent must store all temporary files, scripts, or reports under the `tmp/` directory.
