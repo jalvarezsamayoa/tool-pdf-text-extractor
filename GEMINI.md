@@ -37,6 +37,21 @@ This project uses a feature branch workflow.
   3. Verify with tests (`pytest`) and linting (`pylint`). **ALL** checks must pass before merging.
   4. Merge via Pull Request (or merge locally if working solo).
 
+### Commit Messages
+
+This project follows the **Conventional Commits** specification.
+- **Structure:** `<type>[optional scope]: <description>`
+- **Common Types:**
+  - `feat`: A new feature
+  - `fix`: A bug fix
+  - `docs`: Documentation only changes
+  - `style`: Changes that do not affect the meaning of the code (white-space, formatting, etc)
+  - `refactor`: A code change that neither fixes a bug nor adds a feature
+  - `perf`: A code change that improves performance
+  - `test`: Adding missing tests or correcting existing tests
+  - `chore`: Changes to the build process or auxiliary tools and libraries
+- **Example:** `feat(parser): add support for encrypted PDFs`
+
 ### Setup
 
 Use the `Makefile` to set up the environment:
