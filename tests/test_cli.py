@@ -1,7 +1,6 @@
-import pytest
-from typer.testing import CliRunner
 from unittest.mock import patch, MagicMock
-from main import app
+from typer.testing import CliRunner
+from pdf2text.cli import app
 
 runner = CliRunner()
 
@@ -46,7 +45,7 @@ def test_extract_success(mock_open, mock_pdf_path):
     mock_pdf.__enter__.return_value = mock_pdf
     mock_pdf.__exit__.return_value = None
     mock_pdf.pages = [mock_page]
-    # Use MockMetadata to support getattr calls in main.py
+    # Use MockMetadata to support getattr calls in pdf2text.core
     mock_pdf.metadata = MockMetadata({"Title": "Mock PDF"})
 
     mock_open.return_value = mock_pdf
@@ -101,3 +100,25 @@ def test_extract_output_file(mock_open, mock_pdf_path, tmp_path):
     assert output_file.exists()
     content = output_file.read_text()
     assert "Output Test" in content
+
+
+def test_cli_verbose():
+    """Test verbose flag sets logging level."""
+    # Patch where they are imported in CLI
+    with patch("pdf2text.cli.extract_metadata_from_pdf") as mock_meta, \
+         patch("pdf2text.cli.extract_text_from_pdf") as mock_text, \
+         patch("pdf2text.cli.validate_pdf_file"):
+
+        mock_meta.return_value = {}
+        mock_text.return_value = ""
+
+        result = runner.invoke(app, ["extract", "dummy.pdf", "--verbose"])
+        assert result.exit_code == 0
+
+
+def test_cli_unexpected_exception(caplog):
+    """Test unhandled exception catching in CLI."""
+    with patch("pdf2text.cli.validate_pdf_file", side_effect=ValueError("Random error")):
+        result = runner.invoke(app, ["extract", "dummy.pdf"])
+        assert result.exit_code == 1
+        assert "Unexpected error" in caplog.text

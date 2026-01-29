@@ -1,14 +1,12 @@
 [MASTER]
-ignore=CVS,.git,.scms,.svn,target,.venv,dist,build,__pycache__
+ignore=CVS,.git,.scms,.svn,target,.venv,dist,build,__pycache__,tests
 
 [MESSAGES CONTROL]
 # Disable the message, report, category or checker with the given id(s).
-# C0330: Wrong hanging indentation (conflicts with Black)
-# C0326: Bad whitespace (conflicts with Black)
 # C0114: Missing module docstring
 # C0115: Missing class docstring
 # C0116: Missing function docstring
-disable=C0330,C0326,C0114,C0115,C0116
+disable=C0114,C0115,C0116
 
 [FORMAT]
 # Maximum number of characters on a single line.

@@ -19,7 +19,11 @@ This is a command-line tool designed to extract text and metadata from PDF files
 
 ## Key Files & Structure
 
-- `main.py`: The primary entry point and implementation of the CLI tool. (Note: `README.md` may refer to this as `pdf_text_extractor.py`, but `main.py` is the active file).
+- `pdf2text/`: The source code package.
+  - `cli.py`: The primary entry point and CLI implementation (using `typer`).
+  - `core.py`: Core logic for PDF processing and metadata extraction.
+  - `utils.py`: Utility functions for file handling and formatting.
+  - `__main__.py`: Entry point for module execution (`python -m pdf2text`).
 - `Makefile`: Automation for setup, cleanup, and running the project.
 - `pyproject.toml`: Project metadata and dependencies.
 - `uv.lock`: Locked dependencies for `uv`.
@@ -66,22 +70,22 @@ make setup
 
 ### Running the Tool
 
-You can run the tool using `uv` or directly with Python if the environment is active:
+You can run the tool using `uv` (as a tool or module) or directly with Python if the environment is active:
 
 ```bash
-# Using uv
-uv run python main.py document.pdf
+# Using uv (recommended)
+uv run pdf2text document.pdf
 
-# Direct execution
-python main.py document.pdf
+# Using python module
+python -m pdf2text document.pdf
 ```
 
 ### Common Commands
 
-- **Extract all:** `python main.py doc.pdf`
-- **Extract specific pages:** `python main.py doc.pdf --pages "1-3"`
-- **Save to file:** `python main.py doc.pdf --output result.txt`
-- **Verbose mode:** `python main.py doc.pdf --verbose`
+- **Extract all:** `pdf2text doc.pdf`
+- **Extract specific pages:** `pdf2text doc.pdf --pages "1-3"`
+- **Save to file:** `pdf2text doc.pdf --output result.txt`
+- **Verbose mode:** `pdf2text doc.pdf --verbose`
 
 ## Agent Guidelines
 
@@ -90,12 +94,15 @@ python main.py document.pdf
   - The agent must **never** push to a remote repository without specific authorization from the user.
 - **Temporary Files:**
   - The agent must store all temporary files, scripts, or reports under the `tmp/` directory.
+- **Code Coverage:**
+  - The agent must maintain at least **95% test coverage** for all files within the `pdf2text/` package, excluding `__init__.py` and `__main__.py`.
+  - Any code modifications or new features must include corresponding tests to ensure this threshold is met or exceeded.
 
 ## Coding Conventions
 
 - **Type Hinting:** Use standard Python type hints (`typing` module) for all function signatures.
 - **CLI Framework:** Use `typer` decorators and types for arguments/options.
-- **Logging:** Use `rich.logging.RichHandler` configured in `main.py` for all output. Avoid raw `print` statements for status updates; use `logger`.
+- **Logging:** Use `rich.logging.RichHandler` configured in `pdf2text/cli.py` for all output. Avoid raw `print` statements for status updates; use `logger`.
 - **Error Handling:** Use `typer.Exit` for CLI exit codes and user-facing errors.
 - **Architectural Principles:** Strictly follow SOLID principles when modifying or extending the source code to ensure maintainability and scalability.
 - **Test Driven Development:** Follow a strict TDD process (RED, GREEN, REFACTOR) for all code changes. Write failing tests first, implement the code to pass the tests, and then refactor.

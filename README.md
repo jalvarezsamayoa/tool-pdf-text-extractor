@@ -57,16 +57,16 @@ make setup
 
 ```bash
 # Basic usage - extract all text and metadata
-pdf-text-extractor document.pdf
+pdf2text document.pdf
 
 # Extract specific pages with metadata
-pdf-text-extractor document.pdf --pages "1-5" --output result.txt
+pdf2text document.pdf --pages "1-5" --output result.txt
 
 # Extract specific pages with verbose output
-pdf-text-extractor document.pdf --pages "1,3,5" --verbose
+pdf2text document.pdf --pages "1,3,5" --verbose
 
 # Show version information
-pdf-text-extractor --version
+pdf2text --version
 ```
 
 ### Command Line Arguments
@@ -84,27 +84,27 @@ pdf-text-extractor --version
 
 ```bash
 # Extract all text and metadata to stdout
-pdf-text-extractor document.pdf
+pdf2text document.pdf
 
 # Save output to file
-pdf-text-extractor document.pdf --output extracted_content.txt
+pdf2text document.pdf --output extracted_content.txt
 ```
 
 ### Extract Specific Pages
 
 ```bash
 # Extract pages 1-3
-pdf-text-extractor document.pdf --pages "1-3" --output pages_1_to_3.txt
+pdf2text document.pdf --pages "1-3" --output pages_1_to_3.txt
 
 # Extract specific pages (1, 3, and 5)
-pdf-text-extractor document.pdf --pages "1,3,5" --output specific_pages.txt
+pdf2text document.pdf --pages "1,3,5" --output specific_pages.txt
 ```
 
 ### Verbose Mode
 
 ```bash
 # Show detailed progress information
-pdf-text-extractor document.pdf --verbose --pages "1-2"
+pdf2text document.pdf --verbose --pages "1-2"
 ```
 
 ## Requirements
@@ -120,8 +120,8 @@ pdf-text-extractor document.pdf --verbose --pages "1-2"
 This project uses [uv](https://github.com/astral-sh/uv) for fast dependency management:
 
 ```bash
-# Install all dependencies
-uv pip install -r requirements.txt
+# Install all dependencies (including dev)
+uv sync --extra dev
 
 # Install in development mode
 uv pip install -e .
@@ -131,9 +131,16 @@ uv pip install -e .
 
 ```
 tool-pdf-text-extractor/
-├── pdf_text_extractor.py          # Main CLI implementation
-├── requirements.txt               # Dependency specifications
+├── pdf2text/                      # Package source
+│   ├── __init__.py
+│   ├── __main__.py
+│   ├── cli.py                     # CLI implementation
+│   ├── core.py                    # Core extraction logic
+│   └── utils.py                   # Utility functions
+├── tests/                         # Test suite
 ├── pyproject.toml                 # Project configuration for uv
+├── uv.lock                        # Lockfile for dependencies
+├── Makefile                       # Automation tasks
 ├── README.md                      # This documentation file
 └── LICENSE                        # License information
 ```

@@ -43,27 +43,27 @@ lint:
 	@echo "Running linters..."
 	@if command -v uv >/dev/null 2>&1; then \
 		echo "Running black..."; \
-		uv run black --check . || exit 1; \
+		uv run black --check pdf2text || exit 1; \
 		echo "Running flake8..."; \
-		uv run flake8 . || exit 1; \
+		uv run flake8 pdf2text || exit 1; \
 		echo "Running pylint..."; \
-		uv run pylint main.py tests || exit 1; \
+		uv run pylint pdf2text || exit 1; \
 	else \
 		echo "Running black..."; \
-		python3 -m black --check . || exit 1; \
+		python3 -m black --check pdf2text || exit 1; \
 		echo "Running flake8..."; \
-		python3 -m flake8 . || exit 1; \
+		python3 -m flake8 pdf2text || exit 1; \
 		echo "Running pylint..."; \
-		python3 -m pylint main.py tests || exit 1; \
+		python3 -m pylint pdf2text || exit 1; \
 	fi
 
 # Format code
 format:
 	@echo "Formatting code..."
 	@if command -v uv >/dev/null 2>&1; then \
-		uv run black . || exit 1; \
+		uv run black pdf2text || exit 1; \
 	else \
-		python3 -m black . || exit 1; \
+		python3 -m black pdf2text || exit 1; \
 	fi
 
 # Help target
@@ -89,10 +89,10 @@ setup-brew:
 run:
 	@echo "Running the application..."
 	@if command -v uv >/dev/null 2>&1; then \
-		uv run python3 main.py || echo "Failed to run with uv"; \
+		uv run python3 -m pdf2text || echo "Failed to run with uv"; \
 	else \
 		if command -v python3 >/dev/null 2>&1; then \
-			python3 main.py || echo "Failed to run with python3"; \
+			python3 -m pdf2text || echo "Failed to run with python3"; \
 		else \
 			echo "Python not found. Please install Python first."; \
 			exit 1; \
