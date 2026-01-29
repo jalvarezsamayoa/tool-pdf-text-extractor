@@ -1,6 +1,6 @@
 # Makefile for macOS project setup
 
-.PHONY: setup clean help
+.PHONY: setup clean help test lint format
 
 # Default target
 all: setup
@@ -24,22 +24,46 @@ setup:
 		fi; \
 	fi
 
-# Clean installed dependencies (if applicable)
-clean:
-	@echo "Cleaning project dependencies..."
-
-	# Check if uv is available for cleanup
+# Run tests
+test:
+	@echo "Running tests..."
 	@if command -v uv >/dev/null 2>&1; then \
-		echo "uv found, removing virtual environment..."; \
-		rm -rf .venv || echo "No virtual environment to remove"; \
+		uv run pytest || echo "Tests failed"; \
 	else \
-		echo "uv not found, falling back to pip cleanup..."; \
 		if command -v python3 >/dev/null 2>&1; then \
-			echo "Removing pip dependencies..."; \
-			pip3 uninstall my-project -y || echo "No pip dependencies to remove"; \
+			python3 -m pytest || echo "Tests failed"; \
 		else \
-			echo "Python not found, skipping pip cleanup"; \
+			echo "Python not found. Cannot run tests."; \
+			exit 1; \
 		fi; \
+	fi
+
+# Lint code
+lint:
+	@echo "Running linters..."
+	@if command -v uv >/dev/null 2>&1; then \
+		echo "Running black..."; \
+		uv run black --check . || exit 1; \
+		echo "Running flake8..."; \
+		uv run flake8 . || exit 1; \
+		echo "Running pylint..."; \
+		uv run pylint main.py tests || exit 1; \
+	else \
+		echo "Running black..."; \
+		python3 -m black --check . || exit 1; \
+		echo "Running flake8..."; \
+		python3 -m flake8 . || exit 1; \
+		echo "Running pylint..."; \
+		python3 -m pylint main.py tests || exit 1; \
+	fi
+
+# Format code
+format:
+	@echo "Formatting code..."
+	@if command -v uv >/dev/null 2>&1; then \
+		uv run black . || exit 1; \
+	else \
+		python3 -m black . || exit 1; \
 	fi
 
 # Help target

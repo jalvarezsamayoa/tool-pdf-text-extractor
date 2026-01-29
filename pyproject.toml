@@ -28,6 +28,7 @@ dev = [
     "pytest>=6.0",
     "black>=21.0",
     "flake8>=3.8",
+    "pylint>=2.0.0",
 ]
 
 [project.urls]
@@ -36,7 +37,7 @@ Repository = "https://github.com/yourusername/my-project"
 Issues = "https://github.com/yourusername/my-project/issues"
 
 [tool.setuptools.packages.find]
-where = "."
+where = ["."]
 include = ["*"]
 exclude = ["tests*", "docs*"]
 
