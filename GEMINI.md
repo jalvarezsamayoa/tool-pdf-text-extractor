@@ -15,6 +15,7 @@ This is a command-line tool designed to extract text and metadata from PDF files
 - **Testing & Quality Assurance:**
   - `pytest`: For running the test suite.
   - `pylint`: For static code analysis and linting.
+  - `markdownlint`: For linting and fixing Markdown files.
 
 ## Key Files & Structure
 
@@ -28,19 +29,21 @@ This is a command-line tool designed to extract text and metadata from PDF files
 ### Branching Strategy
 
 This project uses a feature branch workflow.
+
 - **Master/Main Branch:** The main branch is protected and should always be in a deployable state.
 - **Feature Branches:** Create a new branch for every feature, bug fix, or documentation update.
   - Naming convention: `feature/short-description` or `fix/issue-description`.
 - **Workflow:**
   1. Create a branch: `git checkout -b feature/my-new-feature`
   2. Implement changes.
-  3. Verify with tests (`pytest`) and linting (`pylint`). **ALL** checks must pass before merging.
+  3. Verify with tests (`pytest`) and linting (`pylint`, `markdownlint`). **ALL** checks must pass before merging.
   4. Squash all commits on the feature branch into a single commit.
   5. Merge via Pull Request (or merge locally if working solo).
 
 ### Commit Messages
 
 This project follows the **Conventional Commits** specification.
+
 - **Structure:** `<type>[optional scope]: <description>`
 - **Common Types:**
   - `feat`: A new feature
