@@ -107,3 +107,10 @@ python -m pdf2text document.pdf
 - **Architectural Principles:** Strictly follow SOLID principles when modifying or extending the source code to ensure maintainability and scalability.
 - **Test Driven Development:** Follow a strict TDD process (RED, GREEN, REFACTOR) for all code changes. Write failing tests first, implement the code to pass the tests, and then refactor.
   - **Refactor Definition:** In this project, "Refactor" explicitly means improving the code structure to strictly adhere to SOLID principles and ensuring zero `pylint` issues.
+
+## Active Technologies
+- Python 3.8+ + GitHub Actions, `uv`, `pytest`, `pylint`, `black`, `flake8` (001-github-pipeline)
+- GitHub Actions Cache (for `uv` environment) (001-github-pipeline)
+
+## Recent Changes
+- 001-github-pipeline: Added Python 3.8+ + GitHub Actions, `uv`, `pytest`, `pylint`, `black`, `flake8`

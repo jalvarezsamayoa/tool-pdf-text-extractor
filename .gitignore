@@ -208,3 +208,5 @@ __marimo__/
 \n# Temporary files\ntmp/
 
 tmp/
+# IDE settings
+.vscode/
