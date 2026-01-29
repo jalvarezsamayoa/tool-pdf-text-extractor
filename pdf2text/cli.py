@@ -33,10 +33,10 @@ app = typer.Typer(
     help="Extract all text and metadata from a PDF file using pdfplumber",
     epilog="""
 Examples:
-    %(prog)s document.pdf
-    %(prog)s document.pdf --output result.txt
-    %(prog)s document.pdf --pages "1-5" --verbose
-    %(prog)s document.pdf --pages "1,3,5" --output extracted.txt
+    %(prog)s extract document.pdf
+    %(prog)s extract document.pdf --output result.txt
+    %(prog)s extract document.pdf --pages "1-5" --verbose
+    %(prog)s extract document.pdf --pages "1,3,5" --output extracted.txt
     """,
 )
 
@@ -64,7 +64,7 @@ def extract(
     Extract all text and metadata from a PDF file.
 
     Example:
-        pdf-text-extractor document.pdf --output result.txt
+        pdf2text extract document.pdf --output result.txt
     """
     # Set logging level
     if verbose:

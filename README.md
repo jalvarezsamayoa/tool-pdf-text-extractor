@@ -59,13 +59,13 @@ make setup
 
 ```bash
 # Basic usage - extract all text and metadata
-pdf2text document.pdf
+pdf2text extract document.pdf
 
 # Extract specific pages with metadata
-pdf2text document.pdf --pages "1-5" --output result.txt
+pdf2text extract document.pdf --pages "1-5" --output result.txt
 
 # Extract specific pages with verbose output
-pdf2text document.pdf --pages "1,3,5" --verbose
+pdf2text extract document.pdf --pages "1,3,5" --verbose
 
 # Show version information
 pdf2text --version
@@ -86,27 +86,27 @@ pdf2text --version
 
 ```bash
 # Extract all text and metadata to stdout
-pdf2text document.pdf
+pdf2text extract document.pdf
 
 # Save output to file
-pdf2text document.pdf --output extracted_content.txt
+pdf2text extract document.pdf --output extracted_content.txt
 ```
 
 ### Extract Specific Pages
 
 ```bash
 # Extract pages 1-3
-pdf2text document.pdf --pages "1-3" --output pages_1_to_3.txt
+pdf2text extract document.pdf --pages "1-3" --output pages_1_to_3.txt
 
 # Extract specific pages (1, 3, and 5)
-pdf2text document.pdf --pages "1,3,5" --output specific_pages.txt
+pdf2text extract document.pdf --pages "1,3,5" --output specific_pages.txt
 ```
 
 ### Verbose Mode
 
 ```bash
 # Show detailed progress information
-pdf2text document.pdf --verbose --pages "1-2"
+pdf2text extract document.pdf --verbose --pages "1-2"
 ```
 
 ## Requirements

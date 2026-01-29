@@ -74,18 +74,18 @@ You can run the tool using `uv` (as a tool or module) or directly with Python if
 
 ```bash
 # Using uv (recommended)
-uv run pdf2text document.pdf
+uv run pdf2text extract document.pdf
 
 # Using python module
-python -m pdf2text document.pdf
+python -m pdf2text extract document.pdf
 ```
 
 ### Common Commands
 
-- **Extract all:** `pdf2text doc.pdf`
-- **Extract specific pages:** `pdf2text doc.pdf --pages "1-3"`
-- **Save to file:** `pdf2text doc.pdf --output result.txt`
-- **Verbose mode:** `pdf2text doc.pdf --verbose`
+- **Extract all:** `pdf2text extract doc.pdf`
+- **Extract specific pages:** `pdf2text extract doc.pdf --pages "1-3"`
+- **Save to file:** `pdf2text extract doc.pdf --output result.txt`
+- **Verbose mode:** `pdf2text extract doc.pdf --verbose`
 
 ## Agent Guidelines
 
@@ -109,8 +109,10 @@ python -m pdf2text document.pdf
   - **Refactor Definition:** In this project, "Refactor" explicitly means improving the code structure to strictly adhere to SOLID principles and ensuring zero `pylint` issues.
 
 ## Active Technologies
+
 - Python 3.8+ + GitHub Actions, `uv`, `pytest`, `pylint`, `black`, `flake8` (001-github-pipeline)
 - GitHub Actions Cache (for `uv` environment) (001-github-pipeline)
 
 ## Recent Changes
+
 - 001-github-pipeline: Added Python 3.8+ + GitHub Actions, `uv`, `pytest`, `pylint`, `black`, `flake8`
