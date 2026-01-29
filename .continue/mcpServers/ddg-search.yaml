@@ -1,0 +1,9 @@
+name: DuckDuckGo MCP server
+version: 0.0.1
+schema: v1
+mcpServers:
+  - name: ddg-search
+    command: uvx
+    args:
+      - "duckduckgo-mcp-server"      
+    env: {}
