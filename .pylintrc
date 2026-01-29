@@ -1,0 +1,25 @@
+[MASTER]
+ignore=CVS,.git,.scms,.svn,target,.venv,dist,build,__pycache__
+
+[MESSAGES CONTROL]
+# Disable the message, report, category or checker with the given id(s).
+# C0330: Wrong hanging indentation (conflicts with Black)
+# C0326: Bad whitespace (conflicts with Black)
+# C0114: Missing module docstring
+# C0115: Missing class docstring
+# C0116: Missing function docstring
+disable=C0330,C0326,C0114,C0115,C0116
+
+[FORMAT]
+# Maximum number of characters on a single line.
+max-line-length=88
+
+[BASIC]
+# Good variable names which should always be accepted, separated by a comma.
+good-names=i,j,k,ex,Run,_,fp,df
+
+[DESIGN]
+# Maximum number of arguments for function / method.
+max-args=8
+# Maximum number of locals for function / method body.
+max-locals=15

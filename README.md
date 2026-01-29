@@ -50,7 +50,7 @@ git clone https://github.com/jalvarezsamayoa/tool-pdf-text-extractor.git
 cd tool-pdf-text-extractor
 
 # Install dependencies using uv
-uv pip install -r requirements.txt
+make setup
 ```
 
 ## Usage
