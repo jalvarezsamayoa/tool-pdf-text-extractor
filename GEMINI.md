@@ -35,7 +35,8 @@ This project uses a feature branch workflow.
   1. Create a branch: `git checkout -b feature/my-new-feature`
   2. Implement changes.
   3. Verify with tests (`pytest`) and linting (`pylint`). **ALL** checks must pass before merging.
-  4. Merge via Pull Request (or merge locally if working solo).
+  4. Squash all commits on the feature branch into a single commit.
+  5. Merge via Pull Request (or merge locally if working solo).
 
 ### Commit Messages
 
