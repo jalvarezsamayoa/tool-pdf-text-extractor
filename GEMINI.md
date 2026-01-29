@@ -79,6 +79,14 @@ python main.py document.pdf
 - **Save to file:** `python main.py doc.pdf --output result.txt`
 - **Verbose mode:** `python main.py doc.pdf --verbose`
 
+## Agent Guidelines
+
+- **Permissions:**
+  - The agent must **always** request explicit permission from the user before making any commits or merging branches.
+  - The agent must **never** push to a remote repository without specific authorization from the user.
+- **Temporary Files:**
+  - The agent must store all temporary files, scripts, or reports under the `tmp/` directory.
+
 ## Coding Conventions
 
 - **Type Hinting:** Use standard Python type hints (`typing` module) for all function signatures.
