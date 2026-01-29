@@ -25,6 +25,18 @@ This is a command-line tool designed to extract text and metadata from PDF files
 
 ## Development Workflow
 
+### Branching Strategy
+
+This project uses a feature branch workflow.
+- **Master/Main Branch:** The main branch is protected and should always be in a deployable state.
+- **Feature Branches:** Create a new branch for every feature, bug fix, or documentation update.
+  - Naming convention: `feature/short-description` or `fix/issue-description`.
+- **Workflow:**
+  1. Create a branch: `git checkout -b feature/my-new-feature`
+  2. Implement changes.
+  3. Verify with tests.
+  4. Merge via Pull Request (or merge locally if working solo).
+
 ### Setup
 
 Use the `Makefile` to set up the environment:
